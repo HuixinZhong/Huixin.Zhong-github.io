@@ -1,0 +1,766 @@
+{\rtf1\ansi\ansicpg936\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 +   1 /* ============================================\
++   2    \uc0\u20840 \u23616 \u26679 \u24335 \u21644 \u37325 \u32622 \
++   3    ============================================ */\
++   4 * \{\
++   5     margin: 0;\
++   6     padding: 0;\
++   7     box-sizing: border-box;\
++   8 \}\
++   9 \
++  10 :root \{\
++  11     /* \uc0\u39068 \u33394 \u21464 \u37327  */\
++  12     --primary-color: #2c3e50;\
++  13     --secondary-color: #34495e;\
++  14     --accent-color: #3498db;\
++  15     --text-color: #333;\
++  16     --text-light: #666;\
++  17     --bg-white: #ffffff;\
++  18     --bg-light: #f8f9fa;\
++  19     --bg-alt: #f4f6f8;\
++  20     --border-color: #e0e0e0;\
++  21     --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);\
++  22     --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.12);\
++  23     \
++  24     /* \uc0\u38388 \u36317  */\
++  25     --spacing-xs: 0.5rem;\
++  26     --spacing-sm: 1rem;\
++  27     --spacing-md: 2rem;\
++  28     --spacing-lg: 3rem;\
++  29     --spacing-xl: 4rem;\
++  30     \
++  31     /* \uc0\u23383 \u20307  */\
++  32     --font-serif: 'Playfair Display', 'Noto Serif SC', serif;\
++  33     --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;\
++  34 \}\
++  35 \
++  36 html \{\
++  37     scroll-behavior: smooth;\
++  38 \}\
++  39 \
++  40 body \{\
++  41     font-family: var(--font-sans);\
++  42     color: var(--text-color);\
++  43     line-height: 1.7;\
++  44     background: var(--bg-white);\
++  45 \}\
++  46 \
++  47 .container \{\
++  48     max-width: 1200px;\
++  49     margin: 0 auto;\
++  50     padding: 0 var(--spacing-md);\
++  51 \}\
++  52 \
++  53 /* ============================================\
++  54    \uc0\u23548 \u33322 \u26639 \
++  55    ============================================ */\
++  56 .navbar \{\
++  57     position: fixed;\
++  58     top: 0;\
++  59     left: 0;\
++  60     right: 0;\
++  61     background: var(--bg-white);\
++  62     box-shadow: var(--shadow);\
++  63     z-index: 1000;\
++  64     transition: all 0.3s ease;\
++  65 \}\
++  66 \
++  67 .navbar .container \{\
++  68     display: flex;\
++  69     justify-content: space-between;\
++  70     align-items: center;\
++  71     padding: var(--spacing-sm) var(--spacing-md);\
++  72 \}\
++  73 \
++  74 .nav-brand \{\
++  75     font-family: var(--font-serif);\
++  76     font-size: 1.5rem;\
++  77     font-weight: 600;\
++  78     color: var(--primary-color);\
++  79 \}\
++  80 \
++  81 .nav-links \{\
++  82     display: flex;\
++  83     gap: var(--spacing-md);\
++  84     align-items: center;\
++  85 \}\
++  86 \
++  87 .nav-links a \{\
++  88     color: var(--text-color);\
++  89     text-decoration: none;\
++  90     font-weight: 500;\
++  91     transition: color 0.3s ease;\
++  92     padding: 0.5rem 0;\
++  93     position: relative;\
++  94 \}\
++  95 \
++  96 .nav-links a::after \{\
++  97     content: '';\
++  98     position: absolute;\
++  99     bottom: 0;\
++ 100     left: 0;\
++ 101     width: 0;\
++ 102     height: 2px;\
++ 103     background: var(--accent-color);\
++ 104     transition: width 0.3s ease;\
++ 105 \}\
++ 106 \
++ 107 .nav-links a:hover::after,\
++ 108 .nav-links a.active::after \{\
++ 109     width: 100%;\
++ 110 \}\
++ 111 \
++ 112 .nav-links a:hover \{\
++ 113     color: var(--accent-color);\
++ 114 \}\
++ 115 \
++ 116 .lang-switch \{\
++ 117     padding: 0.4rem 1rem;\
++ 118     background: var(--bg-light);\
++ 119     border-radius: 20px;\
++ 120     font-size: 0.9rem;\
++ 121 \}\
++ 122 \
++ 123 .lang-switch:hover \{\
++ 124     background: var(--accent-color);\
++ 125     color: white !important;\
++ 126 \}\
++ 127 \
++ 128 .lang-switch::after \{\
++ 129     display: none;\
++ 130 \}\
++ 131 \
++ 132 /* ============================================\
++ 133    \uc0\u22836 \u37096 \u21306 \u22495 \
++ 134    ============================================ */\
++ 135 .hero \{\
++ 136     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
++ 137     color: white;\
++ 138     padding: calc(80px + var(--spacing-xl)) 0 var(--spacing-xl);\
++ 139     margin-top: 60px;\
++ 140 \}\
++ 141 \
++ 142 .hero-content \{\
++ 143     text-align: center;\
++ 144     max-width: 800px;\
++ 145     margin: 0 auto;\
++ 146 \}\
++ 147 \
++ 148 .hero-title \{\
++ 149     font-family: var(--font-serif);\
++ 150     font-size: 3.5rem;\
++ 151     font-weight: 600;\
++ 152     margin-bottom: var(--spacing-sm);\
++ 153     animation: fadeInUp 0.8s ease;\
++ 154 \}\
++ 155 \
++ 156 .hero-subtitle \{\
++ 157     font-size: 1.3rem;\
++ 158     margin-bottom: var(--spacing-sm);\
++ 159     opacity: 0.95;\
++ 160     animation: fadeInUp 0.8s ease 0.2s backwards;\
++ 161 \}\
++ 162 \
++ 163 .hero-description \{\
++ 164     font-size: 1.1rem;\
++ 165     margin-bottom: var(--spacing-md);\
++ 166     opacity: 0.9;\
++ 167     animation: fadeInUp 0.8s ease 0.4s backwards;\
++ 168 \}\
++ 169 \
++ 170 .hero-links \{\
++ 171     display: flex;\
++ 172     gap: var(--spacing-sm);\
++ 173     justify-content: center;\
++ 174     margin-top: var(--spacing-md);\
++ 175     animation: fadeInUp 0.8s ease 0.6s backwards;\
++ 176 \}\
++ 177 \
++ 178 .btn \{\
++ 179     display: inline-block;\
++ 180     padding: 0.8rem 2rem;\
++ 181     background: white;\
++ 182     color: var(--primary-color);\
++ 183     text-decoration: none;\
++ 184     border-radius: 30px;\
++ 185     font-weight: 600;\
++ 186     transition: all 0.3s ease;\
++ 187     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);\
++ 188 \}\
++ 189 \
++ 190 .btn:hover \{\
++ 191     transform: translateY(-2px);\
++ 192     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);\
++ 193 \}\
++ 194 \
++ 195 .btn-secondary \{\
++ 196     background: transparent;\
++ 197     color: white;\
++ 198     border: 2px solid white;\
++ 199 \}\
++ 200 \
++ 201 .btn-secondary:hover \{\
++ 202     background: white;\
++ 203     color: var(--primary-color);\
++ 204 \}\
++ 205 \
++ 206 /* ============================================\
++ 207    \uc0\u36890 \u29992 \u37096 \u20998 \u26679 \u24335 \
++ 208    ============================================ */\
++ 209 .section \{\
++ 210     padding: var(--spacing-xl) 0;\
++ 211 \}\
++ 212 \
++ 213 .section-alt \{\
++ 214     background: var(--bg-alt);\
++ 215 \}\
++ 216 \
++ 217 .section-title \{\
++ 218     font-family: var(--font-serif);\
++ 219     font-size: 2.5rem;\
++ 220     text-align: center;\
++ 221     margin-bottom: var(--spacing-lg);\
++ 222     color: var(--primary-color);\
++ 223     position: relative;\
++ 224 \}\
++ 225 \
++ 226 .section-title::after \{\
++ 227     content: '';\
++ 228     display: block;\
++ 229     width: 60px;\
++ 230     height: 3px;\
++ 231     background: var(--accent-color);\
++ 232     margin: var(--spacing-sm) auto 0;\
++ 233 \}\
++ 234 \
++ 235 .subsection-title \{\
++ 236     font-family: var(--font-serif);\
++ 237     font-size: 1.8rem;\
++ 238     margin: var(--spacing-lg) 0 var(--spacing-md);\
++ 239     color: var(--primary-color);\
++ 240 \}\
++ 241 \
++ 242 /* ============================================\
++ 243    \uc0\u20851 \u20110 \u37096 \u20998 \
++ 244    ============================================ */\
++ 245 .content-card \{\
++ 246     background: var(--bg-white);\
++ 247     padding: var(--spacing-lg);\
++ 248     border-radius: 12px;\
++ 249     box-shadow: var(--shadow);\
++ 250     max-width: 900px;\
++ 251     margin: 0 auto;\
++ 252 \}\
++ 253 \
++ 254 .lead-text \{\
++ 255     font-size: 1.2rem;\
++ 256     color: var(--text-light);\
++ 257     margin-bottom: var(--spacing-md);\
++ 258     line-height: 1.8;\
++ 259 \}\
++ 260 \
++ 261 .content-card p \{\
++ 262     margin-bottom: var(--spacing-sm);\
++ 263     line-height: 1.8;\
++ 264 \}\
++ 265 \
++ 266 .stats \{\
++ 267     display: grid;\
++ 268     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\
++ 269     gap: var(--spacing-md);\
++ 270     margin-top: var(--spacing-lg);\
++ 271     text-align: center;\
++ 272 \}\
++ 273 \
++ 274 .stat-item \{\
++ 275     padding: var(--spacing-md);\
++ 276     background: var(--bg-light);\
++ 277     border-radius: 8px;\
++ 278     transition: transform 0.3s ease;\
++ 279 \}\
++ 280 \
++ 281 .stat-item:hover \{\
++ 282     transform: translateY(-5px);\
++ 283 \}\
++ 284 \
++ 285 .stat-number \{\
++ 286     font-size: 2rem;\
++ 287     font-weight: 700;\
++ 288     color: var(--accent-color);\
++ 289     font-family: var(--font-serif);\
++ 290 \}\
++ 291 \
++ 292 .stat-label \{\
++ 293     color: var(--text-light);\
++ 294     font-size: 0.95rem;\
++ 295     margin-top: 0.5rem;\
++ 296 \}\
++ 297 \
++ 298 /* ============================================\
++ 299    \uc0\u26102 \u38388 \u32447 \u65288 \u25945 \u32946 \u32972 \u26223 \u65289 \
++ 300    ============================================ */\
++ 301 .timeline \{\
++ 302     max-width: 900px;\
++ 303     margin: 0 auto;\
++ 304     position: relative;\
++ 305     padding-left: 50px;\
++ 306 \}\
++ 307 \
++ 308 .timeline::before \{\
++ 309     content: '';\
++ 310     position: absolute;\
++ 311     left: 20px;\
++ 312     top: 0;\
++ 313     bottom: 0;\
++ 314     width: 2px;\
++ 315     background: var(--border-color);\
++ 316 \}\
++ 317 \
++ 318 .timeline-item \{\
++ 319     position: relative;\
++ 320     margin-bottom: var(--spacing-lg);\
++ 321     animation: fadeInLeft 0.6s ease;\
++ 322 \}\
++ 323 \
++ 324 .timeline-marker \{\
++ 325     position: absolute;\
++ 326     left: -38px;\
++ 327     top: 8px;\
++ 328     width: 16px;\
++ 329     height: 16px;\
++ 330     border-radius: 50%;\
++ 331     background: var(--accent-color);\
++ 332     border: 3px solid var(--bg-white);\
++ 333     box-shadow: 0 0 0 3px var(--border-color);\
++ 334 \}\
++ 335 \
++ 336 .timeline-content \{\
++ 337     background: var(--bg-white);\
++ 338     padding: var(--spacing-md);\
++ 339     border-radius: 8px;\
++ 340     box-shadow: var(--shadow);\
++ 341     transition: all 0.3s ease;\
++ 342 \}\
++ 343 \
++ 344 .timeline-content:hover \{\
++ 345     box-shadow: var(--shadow-hover);\
++ 346     transform: translateX(5px);\
++ 347 \}\
++ 348 \
++ 349 .timeline-content h3 \{\
++ 350     color: var(--primary-color);\
++ 351     font-size: 1.3rem;\
++ 352     margin-bottom: 0.5rem;\
++ 353 \}\
++ 354 \
++ 355 .timeline-period \{\
++ 356     color: var(--accent-color);\
++ 357     font-weight: 600;\
++ 358     font-size: 0.95rem;\
++ 359     margin-bottom: 0.5rem;\
++ 360 \}\
++ 361 \
++ 362 .timeline-degree \{\
++ 363     font-weight: 600;\
++ 364     margin-bottom: var(--spacing-sm);\
++ 365 \}\
++ 366 \
++ 367 .timeline-details \{\
++ 368     list-style: none;\
++ 369     margin-top: var(--spacing-sm);\
++ 370 \}\
++ 371 \
++ 372 .timeline-details li \{\
++ 373     padding-left: 1.5rem;\
++ 374     margin-bottom: 0.5rem;\
++ 375     position: relative;\
++ 376     color: var(--text-light);\
++ 377 \}\
++ 378 \
++ 379 .timeline-details li::before \{\
++ 380     content: '\uc0\u9656 ';\
++ 381     position: absolute;\
++ 382     left: 0;\
++ 383     color: var(--accent-color);\
++ 384 \}\
++ 385 \
++ 386 /* ============================================\
++ 387    \uc0\u24037 \u20316 \u32463 \u21382 \u21345 \u29255 \
++ 388    ============================================ */\
++ 389 .experience-grid \{\
++ 390     display: grid;\
++ 391     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));\
++ 392     gap: var(--spacing-md);\
++ 393     max-width: 1100px;\
++ 394     margin: 0 auto;\
++ 395 \}\
++ 396 \
++ 397 .experience-card \{\
++ 398     background: var(--bg-white);\
++ 399     padding: var(--spacing-md);\
++ 400     border-radius: 12px;\
++ 401     box-shadow: var(--shadow);\
++ 402     transition: all 0.3s ease;\
++ 403     border-left: 4px solid var(--accent-color);\
++ 404 \}\
++ 405 \
++ 406 .experience-card:hover \{\
++ 407     box-shadow: var(--shadow-hover);\
++ 408     transform: translateY(-5px);\
++ 409 \}\
++ 410 \
++ 411 .experience-header \{\
++ 412     display: flex;\
++ 413     justify-content: space-between;\
++ 414     align-items: flex-start;\
++ 415     margin-bottom: var(--spacing-sm);\
++ 416     flex-wrap: wrap;\
++ 417     gap: 0.5rem;\
++ 418 \}\
++ 419 \
++ 420 .experience-header h3 \{\
++ 421     color: var(--primary-color);\
++ 422     font-size: 1.2rem;\
++ 423     flex: 1;\
++ 424     min-width: 200px;\
++ 425 \}\
++ 426 \
++ 427 .experience-period \{\
++ 428     color: var(--accent-color);\
++ 429     font-size: 0.9rem;\
++ 430     font-weight: 600;\
++ 431     white-space: nowrap;\
++ 432 \}\
++ 433 \
++ 434 .experience-role \{\
++ 435     font-weight: 600;\
++ 436     margin-bottom: 0.3rem;\
++ 437 \}\
++ 438 \
++ 439 .experience-location \{\
++ 440     color: var(--text-light);\
++ 441     font-size: 0.95rem;\
++ 442     margin-bottom: var(--spacing-sm);\
++ 443 \}\
++ 444 \
++ 445 .experience-highlights \{\
++ 446     list-style: none;\
++ 447     margin-top: var(--spacing-sm);\
++ 448 \}\
++ 449 \
++ 450 .experience-highlights li \{\
++ 451     padding-left: 1.5rem;\
++ 452     margin-bottom: 0.5rem;\
++ 453     position: relative;\
++ 454     color: var(--text-light);\
++ 455     line-height: 1.6;\
++ 456 \}\
++ 457 \
++ 458 .experience-highlights li::before \{\
++ 459     content: '\uc0\u10003 ';\
++ 460     position: absolute;\
++ 461     left: 0;\
++ 462     color: var(--accent-color);\
++ 463     font-weight: bold;\
++ 464 \}\
++ 465 \
++ 466 /* ============================================\
++ 467    \uc0\u35770 \u25991 \u21457 \u34920 \
++ 468    ============================================ */\
++ 469 .publications-section \{\
++ 470     max-width: 1000px;\
++ 471     margin: 0 auto;\
++ 472 \}\
++ 473 \
++ 474 .publication-card \{\
++ 475     background: var(--bg-white);\
++ 476     padding: var(--spacing-md);\
++ 477     border-radius: 8px;\
++ 478     margin-bottom: var(--spacing-md);\
++ 479     box-shadow: var(--shadow);\
++ 480     transition: all 0.3s ease;\
++ 481     border-left: 4px solid var(--accent-color);\
++ 482 \}\
++ 483 \
++ 484 .publication-card:hover \{\
++ 485     box-shadow: var(--shadow-hover);\
++ 486     transform: translateX(5px);\
++ 487 \}\
++ 488 \
++ 489 .pub-badge \{\
++ 490     display: inline-block;\
++ 491     padding: 0.3rem 0.8rem;\
++ 492     background: var(--accent-color);\
++ 493     color: white;\
++ 494     border-radius: 15px;\
++ 495     font-size: 0.85rem;\
++ 496     font-weight: 600;\
++ 497     margin-bottom: 0.8rem;\
++ 498 \}\
++ 499 \
++ 500 .pub-title \{\
++ 501     color: var(--primary-color);\
++ 502     font-size: 1.1rem;\
++ 503     margin-bottom: 0.5rem;\
++ 504     line-height: 1.5;\
++ 505 \}\
++ 506 \
++ 507 .pub-authors \{\
++ 508     color: var(--text-light);\
++ 509     font-size: 0.95rem;\
++ 510     margin-bottom: 0.3rem;\
++ 511 \}\
++ 512 \
++ 513 .pub-venue \{\
++ 514     color: var(--text-light);\
++ 515     font-size: 0.9rem;\
++ 516     font-style: italic;\
++ 517     margin-bottom: 0.8rem;\
++ 518 \}\
++ 519 \
++ 520 .pub-link \{\
++ 521     color: var(--accent-color);\
++ 522     text-decoration: none;\
++ 523     font-weight: 600;\
++ 524     font-size: 0.9rem;\
++ 525     transition: color 0.3s ease;\
++ 526 \}\
++ 527 \
++ 528 .pub-link:hover \{\
++ 529     color: var(--primary-color);\
++ 530 \}\
++ 531 \
++ 532 /* ============================================\
++ 533    \uc0\u25104 \u23601 /\u33635 \u35465 \
++ 534    ============================================ */\
++ 535 .achievements-section \{\
++ 536     max-width: 1000px;\
++ 537     margin: var(--spacing-lg) auto 0;\
++ 538 \}\
++ 539 \
++ 540 .achievements-grid \{\
++ 541     display: grid;\
++ 542     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\
++ 543     gap: var(--spacing-md);\
++ 544 \}\
++ 545 \
++ 546 .achievement-item \{\
++ 547     background: var(--bg-white);\
++ 548     padding: var(--spacing-md);\
++ 549     border-radius: 8px;\
++ 550     box-shadow: var(--shadow);\
++ 551     text-align: center;\
++ 552     transition: all 0.3s ease;\
++ 553 \}\
++ 554 \
++ 555 .achievement-item:hover \{\
++ 556     transform: translateY(-5px);\
++ 557     box-shadow: var(--shadow-hover);\
++ 558 \}\
++ 559 \
++ 560 .achievement-year \{\
++ 561     display: block;\
++ 562     font-size: 1.5rem;\
++ 563     font-weight: 700;\
++ 564     color: var(--accent-color);\
++ 565     font-family: var(--font-serif);\
++ 566     margin-bottom: 0.5rem;\
++ 567 \}\
++ 568 \
++ 569 .achievement-item p \{\
++ 570     color: var(--text-color);\
++ 571     line-height: 1.6;\
++ 572 \}\
++ 573 \
++ 574 /* ============================================\
++ 575    \uc0\u32852 \u31995 \u26041 \u24335 \
++ 576    ============================================ */\
++ 577 .contact-grid \{\
++ 578     display: grid;\
++ 579     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\
++ 580     gap: var(--spacing-md);\
++ 581     max-width: 1000px;\
++ 582     margin: 0 auto;\
++ 583 \}\
++ 584 \
++ 585 .contact-card \{\
++ 586     background: var(--bg-white);\
++ 587     padding: var(--spacing-md);\
++ 588     border-radius: 12px;\
++ 589     box-shadow: var(--shadow);\
++ 590     text-align: center;\
++ 591     transition: all 0.3s ease;\
++ 592 \}\
++ 593 \
++ 594 .contact-card:hover \{\
++ 595     transform: translateY(-5px);\
++ 596     box-shadow: var(--shadow-hover);\
++ 597 \}\
++ 598 \
++ 599 .contact-icon \{\
++ 600     font-size: 2.5rem;\
++ 601     margin-bottom: var(--spacing-sm);\
++ 602 \}\
++ 603 \
++ 604 .contact-card h3 \{\
++ 605     color: var(--primary-color);\
++ 606     margin-bottom: 0.5rem;\
++ 607     font-size: 1.1rem;\
++ 608 \}\
++ 609 \
++ 610 .contact-card a \{\
++ 611     color: var(--accent-color);\
++ 612     text-decoration: none;\
++ 613     font-weight: 500;\
++ 614     transition: color 0.3s ease;\
++ 615 \}\
++ 616 \
++ 617 .contact-card a:hover \{\
++ 618     color: var(--primary-color);\
++ 619 \}\
++ 620 \
++ 621 .contact-card p \{\
++ 622     color: var(--text-light);\
++ 623 \}\
++ 624 \
++ 625 /* ============================================\
++ 626    \uc0\u39029 \u33050 \
++ 627    ============================================ */\
++ 628 .footer \{\
++ 629     background: var(--primary-color);\
++ 630     color: white;\
++ 631     padding: var(--spacing-md) 0;\
++ 632     text-align: center;\
++ 633 \}\
++ 634 \
++ 635 .footer p \{\
++ 636     margin: 0.3rem 0;\
++ 637     opacity: 0.9;\
++ 638 \}\
++ 639 \
++ 640 .footer-note \{\
++ 641     font-size: 0.9rem;\
++ 642     opacity: 0.7;\
++ 643 \}\
++ 644 \
++ 645 /* ============================================\
++ 646    \uc0\u21160 \u30011 \
++ 647    ============================================ */\
++ 648 @keyframes fadeInUp \{\
++ 649     from \{\
++ 650         opacity: 0;\
++ 651         transform: translateY(30px);\
++ 652     \}\
++ 653     to \{\
++ 654         opacity: 1;\
++ 655         transform: translateY(0);\
++ 656     \}\
++ 657 \}\
++ 658 \
++ 659 @keyframes fadeInLeft \{\
++ 660     from \{\
++ 661         opacity: 0;\
++ 662         transform: translateX(-30px);\
++ 663     \}\
++ 664     to \{\
++ 665         opacity: 1;\
++ 666         transform: translateX(0);\
++ 667     \}\
++ 668 \}\
++ 669 \
++ 670 /* ============================================\
++ 671    \uc0\u21709 \u24212 \u24335 \u35774 \u35745 \
++ 672    ============================================ */\
++ 673 @media (max-width: 768px) \{\
++ 674     .nav-links \{\
++ 675         display: none;\
++ 676         position: absolute;\
++ 677         top: 100%;\
++ 678         left: 0;\
++ 679         right: 0;\
++ 680         background: var(--bg-white);\
++ 681         flex-direction: column;\
++ 682         padding: var(--spacing-sm);\
++ 683         box-shadow: var(--shadow);\
++ 684     \}\
++ 685     \
++ 686     .nav-links.active \{\
++ 687         display: flex;\
++ 688     \}\
++ 689     \
++ 690     .hero-title \{\
++ 691         font-size: 2.5rem;\
++ 692     \}\
++ 693     \
++ 694     .hero-subtitle \{\
++ 695         font-size: 1.1rem;\
++ 696     \}\
++ 697     \
++ 698     .hero-links \{\
++ 699         flex-direction: column;\
++ 700     \}\
++ 701     \
++ 702     .section-title \{\
++ 703         font-size: 2rem;\
++ 704     \}\
++ 705     \
++ 706     .timeline \{\
++ 707         padding-left: 30px;\
++ 708     \}\
++ 709     \
++ 710     .timeline-marker \{\
++ 711         left: -28px;\
++ 712     \}\
++ 713     \
++ 714     .experience-grid,\
++ 715     .contact-grid,\
++ 716     .achievements-grid \{\
++ 717         grid-template-columns: 1fr;\
++ 718     \}\
++ 719     \
++ 720     .stats \{\
++ 721         grid-template-columns: 1fr;\
++ 722     \}\
++ 723 \}\
++ 724 \
++ 725 @media (max-width: 480px) \{\
++ 726     .container \{\
++ 727         padding: 0 var(--spacing-sm);\
++ 728     \}\
++ 729     \
++ 730     .hero-title \{\
++ 731         font-size: 2rem;\
++ 732     \}\
++ 733     \
++ 734     .section \{\
++ 735         padding: var(--spacing-md) 0;\
++ 736     \}\
++ 737     \
++ 738     .content-card,\
++ 739     .timeline-content,\
++ 740     .experience-card,\
++ 741     .publication-card \{\
++ 742         padding: var(--spacing-sm);\
++ 743     \}\
++ 744 \}\
++ 745 \
++ 746 /* ============================================\
++ 747    \uc0\u25171 \u21360 \u26679 \u24335 \
++ 748    ============================================ */\
++ 749 @media print \{\
++ 750     .navbar,\
++ 751     .hero-links,\
++ 752     .footer \{\
++ 753         display: none;\
++ 754     \}\
++ 755     \
++ 756     .section \{\
++ 757         page-break-inside: avoid;\
++ 758     \}\
++ 759 \}}
